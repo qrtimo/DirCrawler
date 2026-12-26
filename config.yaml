@@ -1,0 +1,66 @@
+# =====================================================================
+# DirCrawler Professional Configuration
+# =====================================================================
+
+general:
+  max_depth: 2
+  concurrent_threads: 10
+  page_timeout: 15
+
+stealth:
+  # Poisson distribution delays (seconds) to mimic human behavior
+  delay_min: 1.0
+  delay_max: 3.0
+  
+  # TLS impersonation profile for curl_cffi (JA4 bypass)
+  tls_profile: "chrome131"
+  
+  # Diverse User-Agents (Desktop, Mobile, Various Browsers)
+  user_agents:
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    - "Mozilla/5.0 (iPhone; CPU iPhone OS 17_2_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2 Mobile/15E148 Safari/604.1"
+    - "Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+    - "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0"
+
+evasion:
+  proxy_cooldown_seconds: 300
+  # Internal/Private IP ranges to prevent SSRF
+  ssrf_blacklist:
+    - "127.0.0.0/8"
+    - "10.0.0.0/8"
+    - "172.16.0.0/12"
+    - "192.168.0.0/16"
+    - "169.254.0.0/16"
+    - "0.0.0.0/8"
+    - "::1/128"
+    - "fc00::/7"
+    - "fe80::/10"
+
+filters:
+  # Static extensions to ignore (we parse JS, but don't output the .js file itself)
+  ignore_output_extensions:
+    - ".css"
+    - ".png"
+    - ".jpg"
+    - ".jpeg"
+    - ".gif"
+    - ".svg"
+    - ".webp"
+    - ".woff"
+    - ".woff2"
+    - ".ttf"
+    - ".pdf"
+    - ".zip"
+    - ".ico"
+    - ".mp4"
+    - ".mp3"
+    
+  # Regex patterns to detect and drop spider traps
+  trap_patterns:
+    - 'page=\d+'
+    - 'p=\d+'
+    - 'offset=\d+'
+    - 'start=\d+'
+    - 'session_id=[a-zA-Z0-9]+'

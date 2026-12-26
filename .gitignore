@@ -1,0 +1,13 @@
+# Virtual environment (created by install.sh)
+venv/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Tool output & logs
+results*.txt
+*.log
+exports/
