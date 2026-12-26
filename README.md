@@ -163,7 +163,7 @@ allowing scans to continue with minimal interruption.
 #  Installation
 
 ```bash
-git clone https://github.com/yourusername/DirCrawler.git
+git clone https://github.com/qrtimo/DirCrawler.git
 
 cd DirCrawler
 
